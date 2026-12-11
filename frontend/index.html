@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus AI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Shared Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Module Navigation">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">SC</div>
+        <div>
+          <h1 class="brand-title">Smart Campus AI</h1>
+          <p class="brand-subtitle">University Management System</p>
+        </div>
+      </div>
+
+      <nav class="module-nav">
+        <button
+          type="button"
+          class="nav-item active"
+          data-module="navigation"
+          aria-current="page"
+        >
+          <span class="nav-icon" aria-hidden="true">&#128506;</span>
+          <span class="nav-label">Campus Navigation</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-module="scheduling"
+        >
+          <span class="nav-icon" aria-hidden="true">&#128197;</span>
+          <span class="nav-label">Classroom Scheduling</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-module="parking"
+        >
+          <span class="nav-icon" aria-hidden="true">&#128663;</span>
+          <span class="nav-label">Smart Parking</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="footer-note">CS AI Course Project</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Module 1: Campus Navigation -->
+      <section id="module-navigation" class="module-view active" aria-labelledby="nav-heading">
+        <header class="module-header">
+          <div>
+            <h2 id="nav-heading">Campus Navigation</h2>
+            <p class="module-desc">Find the optimal walking route between campus buildings and landmarks.</p>
+          </div>
+        </header>
+
+        <div class="navigation-workspace">
+          <!-- Route Controls & Results Panel -->
+          <div class="control-panel">
+            <form id="route-form" class="card route-form" novalidate>
+              <div class="form-group">
+                <label for="start-select">Starting Location</label>
+                <select id="start-select" name="start" required>
+                  <option value="">Select starting point...</option>
+                </select>
+              </div>
+
+              <div class="swap-row">
+                <button
+                  type="button"
+                  id="swap-locations-btn"
+                  class="btn-secondary btn-compact"
+                  title="Swap starting location and destination"
+                >
+                  &#8645; Swap Locations
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="destination-select">Destination</label>
+                <select id="destination-select" name="destination" required>
+                  <option value="">Select destination...</option>
+                </select>
+              </div>
+
+              <button type="submit" id="find-route-btn" class="btn-primary">
+                Find Best Route
+              </button>
+            </form>
+
+            <!-- Error Banner -->
+            <div id="route-error" class="alert-error hidden" role="alert"></div>
+
+            <!-- Route Information Card -->
+            <div id="route-summary" class="card route-summary hidden">
+              <div class="summary-header">
+                <h3>Route Summary</h3>
+                <span class="badge-algo" id="summary-algorithm">A*</span>
+              </div>
+
+              <dl class="summary-stats">
+                <div class="stat-item">
+                  <dt>Start</dt>
+                  <dd id="summary-start">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Destination</dt>
+                  <dd id="summary-destination">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Total Distance</dt>
+                  <dd id="summary-distance" class="stat-highlight">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Explored Nodes</dt>
+                  <dd id="summary-explored">—</dd>
+                </div>
+              </dl>
+
+              <div class="steps-section">
+                <h4>Route Steps</h4>
+                <ol id="route-steps-list" class="route-steps"></ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Campus Map Viewport -->
+          <div class="card map-card">
+            <div class="map-toolbar">
+              <div class="map-legend">
+                <span class="legend-item">
+                  <span class="dot dot-start"></span> Start
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-end"></span> Destination
+                </span>
+                <span class="legend-item">
+                  <span class="line-sample"></span> Optimal Route
+                </span>
+              </div>
+
+              <div class="map-controls">
+                <label class="toggle-pins">
+                  <input type="checkbox" id="toggle-pins-checkbox" checked />
+                  <span>Show Landmarks</span>
+                </label>
+                <button type="button" id="zoom-out-btn" class="btn-icon" title="Zoom out" aria-label="Zoom out">&#8722;</button>
+                <button type="button" id="zoom-in-btn" class="btn-icon" title="Zoom in" aria-label="Zoom in">&#43;</button>
+                <button type="button" id="zoom-reset-btn" class="btn-secondary btn-compact">Reset View</button>
+              </div>
+            </div>
+
+            <div id="map-viewport" class="map-viewport">
+              <div id="map-stage" class="map-stage">
+                <img
+                  id="campus-map-img"
+                  src="assets/campus_map.jpg"
+                  alt="University Campus Map"
+                  width="1024"
+                  height="710"
+                  draggable="false"
+                />
+                <svg
+                  id="map-overlay"
+                  class="map-overlay"
+                  viewBox="0 0 1024 710"
+                  preserveAspectRatio="xMidYMid meet"
+                  aria-label="Calculated navigation route overlay"
+                ></svg>
+              </div>
+              <div id="map-tooltip" class="map-tooltip hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: Classroom Scheduling (Placeholder) -->
+      <section id="module-scheduling" class="module-view" aria-labelledby="sched-heading">
+        <header class="module-header">
+          <div>
+            <h2 id="sched-heading">Classroom Scheduling</h2>
+            <p class="module-desc">Automated lecture-to-classroom assignment module.</p>
+          </div>
+        </header>
+
+        <div class="card placeholder-card">
+          <div class="placeholder-icon" aria-hidden="true">&#128197;</div>
+          <h3>Classroom Scheduling Module</h3>
+          <p>
+            This module will assign courses and lectures to available campus classrooms while
+            satisfying capacity and time-slot constraints.
+          </p>
+          <span class="status-pill">Module Placeholder — Pending Integration</span>
+        </div>
+      </section>
+
+      <!-- Module 3: Smart Parking (Placeholder) -->
+      <section id="module-parking" class="module-view" aria-labelledby="park-heading">
+        <header class="module-header">
+          <div>
+            <h2 id="park-heading">Smart Parking</h2>
+            <p class="module-desc">Intelligent campus parking space allocation module.</p>
+          </div>
+        </header>
+
+        <div class="card placeholder-card">
+          <div class="placeholder-icon" aria-hidden="true">&#128663;</div>
+          <h3>Smart Parking Module</h3>
+          <p>
+            This module will help drivers locate and reserve available parking spaces across
+            campus lots based on availability and proximity criteria.
+          </p>
+          <span class="status-pill">Module Placeholder — Pending Integration</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>
