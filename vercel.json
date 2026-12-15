@@ -2,21 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "data/**"
+      "includeFiles": "{data,frontend}/**"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/(.*)",
       "destination": "/api/index.py"
-    },
-    {
-      "source": "/",
-      "destination": "/frontend/index.html"
-    },
-    {
-      "source": "/(css|js|assets)/(.*)",
-      "destination": "/frontend/$1/$2"
     }
   ]
 }

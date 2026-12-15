@@ -14,3 +14,17 @@ from main import SmartCampusRequestHandler  # noqa: E402
 
 class handler(SmartCampusRequestHandler):  # noqa: N801
     """Vercel-compatible BaseHTTPRequestHandler delegating to SmartCampusRequestHandler."""
+
+    def _normalize_vercel_path(self) -> None:
+        if self.path == "/api/index.py" or self.path == "/api/index":
+            self.path = "/"
+        elif self.path.startswith("/frontend/"):
+            self.path = self.path[len("/frontend"):]
+
+    def do_GET(self) -> None:  # noqa: N802
+        self._normalize_vercel_path()
+        super().do_GET()
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._normalize_vercel_path()
+        super().do_POST()
