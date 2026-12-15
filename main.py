@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlparse
 
 from modules.navigation import find_route, load_campus_graph
 from modules.parking import find_best_parking, get_parking_manager, reset_parking_manager
+from modules.scheduling import get_scheduling_store, reset_scheduling_store, solve_schedule
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -34,6 +35,19 @@ def get_parking_recommendation(
         spot_type=spot_type,
         preference=preference,
         reserve=reserve,
+    )
+
+
+def get_classroom_schedule(
+    courses: list[dict[str, Any]] | None = None,
+    classrooms: list[dict[str, Any]] | None = None,
+    time_slots: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Backend integration helper that delegates to the Classroom Scheduling CSP module."""
+    return solve_schedule(
+        courses=courses,
+        classrooms=classrooms,
+        time_slots=time_slots,
     )
 
 
@@ -130,6 +144,11 @@ class SmartCampusRequestHandler(BaseHTTPRequestHandler):
             })
             return
 
+        if parsed.path == "/api/scheduling/data":
+            store = get_scheduling_store()
+            self._send_json(store.get_data_summary())
+            return
+
         self._serve_static_file(parsed.path)
 
     def do_POST(self) -> None:  # noqa: N802
@@ -199,6 +218,50 @@ class SmartCampusRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "success": True,
                 "lots": manager.get_lots_summary(),
+            })
+            return
+
+        if parsed.path == "/api/scheduling/solve":
+            payload = self._read_json_body()
+            if payload is None:
+                return
+
+            result = get_classroom_schedule(
+                courses=payload.get("courses"),
+                classrooms=payload.get("classrooms"),
+                time_slots=payload.get("time_slots"),
+            )
+            self._send_json(result, status=HTTPStatus.OK)
+            return
+
+        if parsed.path == "/api/scheduling/courses":
+            payload = self._read_json_body()
+            if payload is None:
+                return
+
+            store = get_scheduling_store()
+            action = str(payload.get("action", "add")).strip().lower()
+            try:
+                if action == "delete":
+                    res = store.remove_course(str(payload.get("code", "")))
+                elif action in ("add", "update"):
+                    course_obj = payload.get("course", payload)
+                    res = store.add_or_update_course(course_obj)
+                else:
+                    res = {"success": False, "error": f"Unsupported action: '{action}'."}
+            except ValueError as exc:
+                res = {"success": False, "error": str(exc)}
+
+            res["data"] = store.get_data_summary()
+            status = HTTPStatus.OK if res.get("success") else HTTPStatus.BAD_REQUEST
+            self._send_json(res, status=status)
+            return
+
+        if parsed.path == "/api/scheduling/reset":
+            store = reset_scheduling_store()
+            self._send_json({
+                "success": True,
+                "data": store.get_data_summary(),
             })
             return
 

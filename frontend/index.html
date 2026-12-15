@@ -184,23 +184,127 @@
         </div>
       </section>
 
-      <!-- Module 2: Classroom Scheduling (Placeholder) -->
+      <!-- Module 2: Classroom Scheduling -->
       <section id="module-scheduling" class="module-view" aria-labelledby="sched-heading">
-        <header class="module-header">
+        <header class="module-header parking-header">
           <div>
             <h2 id="sched-heading">Classroom Scheduling</h2>
-            <p class="module-desc">Automated lecture-to-classroom assignment module.</p>
+            <p class="module-desc">Assign courses to classrooms and time slots without conflicts using CSP Backtracking.</p>
+          </div>
+          <div class="sched-header-actions">
+            <button type="button" id="sched-generate-btn" class="btn-primary sched-generate-btn">
+              Generate Schedule
+            </button>
+            <button type="button" id="sched-reset-btn" class="btn-secondary">
+              Reset Demo Data
+            </button>
           </div>
         </header>
 
-        <div class="card placeholder-card">
-          <div class="placeholder-icon" aria-hidden="true">&#128197;</div>
-          <h3>Classroom Scheduling Module</h3>
-          <p>
-            This module will assign courses and lectures to available campus classrooms while
-            satisfying capacity and time-slot constraints.
-          </p>
-          <span class="status-pill">Module Placeholder — Pending Integration</span>
+        <div class="scheduling-workspace">
+          <!-- Left Column: Add Custom Course & Course List -->
+          <div class="control-panel">
+            <form id="scheduling-course-form" class="card route-form" novalidate>
+              <div class="summary-header sched-form-header">
+                <h3>Add / Test Course</h3>
+                <span class="status-pill">Constraint Tester</span>
+              </div>
+
+              <div class="sched-two-col">
+                <div class="form-group">
+                  <label for="sched-course-code">Course Code</label>
+                  <input id="sched-course-code" type="text" placeholder="e.g. CS240" required />
+                </div>
+                <div class="form-group">
+                  <label for="sched-course-enrollment">Enrollment</label>
+                  <input id="sched-course-enrollment" type="number" min="1" value="35" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sched-course-title">Course Title</label>
+                <input id="sched-course-title" type="text" placeholder="e.g. Distributed Systems" required />
+              </div>
+
+              <div class="sched-two-col">
+                <div class="form-group">
+                  <label for="sched-course-instructor">Instructor</label>
+                  <input id="sched-course-instructor" type="text" placeholder="e.g. Dr. Maya Patel" required />
+                </div>
+                <div class="form-group">
+                  <label for="sched-course-type">Required Room Type</label>
+                  <select id="sched-course-type">
+                    <option value="">Any Room Type</option>
+                    <option value="lecture_hall">Lecture Hall</option>
+                    <option value="computer_lab">Computer Lab</option>
+                    <option value="seminar">Seminar Room</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Required Equipment (optional)</label>
+                <div id="sched-equipment-options" class="sched-chip-group"></div>
+              </div>
+
+              <div class="form-group">
+                <label>Allowed Time Slots (leave all unchecked for any)</label>
+                <div id="sched-slots-options" class="sched-chip-group"></div>
+              </div>
+
+              <button type="submit" id="sched-add-course-btn" class="btn-secondary">
+                + Add Course &amp; Generate Schedule
+              </button>
+            </form>
+
+            <div class="card sched-courses-card">
+              <div class="summary-header">
+                <h3>Courses to Schedule</h3>
+                <span id="sched-courses-count" class="status-pill">0 courses</span>
+              </div>
+              <ul id="sched-courses-list" class="sched-courses-list"></ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Conflict Alert, Timetable & Classrooms -->
+          <div class="sched-main-panel">
+            <div id="scheduling-error" class="alert-error hidden" role="alert"></div>
+
+            <div id="scheduling-summary" class="card sched-results-card hidden">
+              <div class="map-toolbar">
+                <div class="lots-panel-title">
+                  <h3>Generated Schedule</h3>
+                  <span id="sched-stats-text" class="lots-totals-text">—</span>
+                </div>
+                <span class="badge-algo" id="sched-algorithm-badge">CSP Backtracking</span>
+              </div>
+
+              <div class="sched-table-wrap">
+                <table class="sched-table" aria-label="Course Classroom Assignments">
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Instructor</th>
+                      <th>Classroom</th>
+                      <th>Time Slot</th>
+                      <th>Seats / Util.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sched-assignments-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card lots-panel">
+              <div class="map-toolbar">
+                <div class="lots-panel-title">
+                  <h3>Campus Classrooms</h3>
+                  <span id="sched-rooms-count" class="lots-totals-text">Loading classrooms...</span>
+                </div>
+              </div>
+              <div id="sched-classrooms-grid" class="sched-classrooms-grid"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -341,6 +445,7 @@
 
   <script src="js/app.js"></script>
   <script src="js/navigation.js"></script>
+  <script src="js/scheduling.js"></script>
   <script src="js/parking.js"></script>
 </body>
 </html>

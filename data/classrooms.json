@@ -1,0 +1,147 @@
+{
+  "metadata": {
+    "campus_name": "Harvard University Campus",
+    "term": "Fall 2026",
+    "room_types": ["lecture_hall", "computer_lab", "seminar"],
+    "equipment_types": ["projector", "recording", "mic", "whiteboard", "workstations", "gpu"],
+    "notes": "Sample classrooms and courses for CSP Backtracking scheduling."
+  },
+  "time_slots": [
+    {"id": "MON_09", "label": "Mon/Wed 09:00-10:30", "day_group": "Mon/Wed", "time": "09:00-10:30"},
+    {"id": "MON_11", "label": "Mon/Wed 11:00-12:30", "day_group": "Mon/Wed", "time": "11:00-12:30"},
+    {"id": "MON_14", "label": "Mon/Wed 14:00-15:30", "day_group": "Mon/Wed", "time": "14:00-15:30"},
+    {"id": "TUE_09", "label": "Tue/Thu 09:00-10:30", "day_group": "Tue/Thu", "time": "09:00-10:30"},
+    {"id": "TUE_11", "label": "Tue/Thu 11:00-12:30", "day_group": "Tue/Thu", "time": "11:00-12:30"},
+    {"id": "TUE_14", "label": "Tue/Thu 14:00-15:30", "day_group": "Tue/Thu", "time": "14:00-15:30"}
+  ],
+  "classrooms": [
+    {
+      "id": "SCI-101",
+      "name": "Science Center Lecture Hall A",
+      "building": "Science Center (The Plaza)",
+      "capacity": 140,
+      "type": "lecture_hall",
+      "equipment": ["projector", "recording", "mic"],
+      "available_slots": ["MON_09", "MON_11", "MON_14", "TUE_09", "TUE_11", "TUE_14"]
+    },
+    {
+      "id": "SCI-204",
+      "name": "Science Center Seminar 204",
+      "building": "Science Center (The Plaza)",
+      "capacity": 45,
+      "type": "seminar",
+      "equipment": ["projector", "whiteboard"],
+      "available_slots": ["MON_09", "MON_11", "MON_14", "TUE_09", "TUE_11", "TUE_14"]
+    },
+    {
+      "id": "SEAS-LAB1",
+      "name": "SEAS Computing Lab 1",
+      "building": "School of Engineering & Applied Sciences (SEAS)",
+      "capacity": 40,
+      "type": "computer_lab",
+      "equipment": ["workstations", "projector", "gpu"],
+      "available_slots": ["MON_09", "MON_11", "MON_14", "TUE_09", "TUE_11"]
+    },
+    {
+      "id": "SEAS-LAB2",
+      "name": "SEAS Systems Lab 2",
+      "building": "School of Engineering & Applied Sciences (SEAS)",
+      "capacity": 30,
+      "type": "computer_lab",
+      "equipment": ["workstations", "projector"],
+      "available_slots": ["MON_11", "MON_14", "TUE_09", "TUE_11", "TUE_14"]
+    },
+    {
+      "id": "MEM-AUD",
+      "name": "Sanders / Memorial Auditorium",
+      "building": "Memorial Hall / Sanders Theatre",
+      "capacity": 200,
+      "type": "lecture_hall",
+      "equipment": ["projector", "recording", "mic"],
+      "available_slots": ["MON_09", "MON_11", "TUE_09", "TUE_14"]
+    },
+    {
+      "id": "WID-302",
+      "name": "Widener Seminar Room 302",
+      "building": "Widener Library",
+      "capacity": 28,
+      "type": "seminar",
+      "equipment": ["whiteboard"],
+      "available_slots": ["MON_09", "MON_11", "MON_14", "TUE_09", "TUE_11", "TUE_14"]
+    }
+  ],
+  "courses": [
+    {
+      "code": "CS188",
+      "title": "Introduction to Artificial Intelligence",
+      "instructor": "Dr. Maya Patel",
+      "enrollment": 130,
+      "required_type": "lecture_hall",
+      "required_equipment": ["projector", "recording"],
+      "preferred_slots": ["MON_09", "MON_11", "TUE_09"]
+    },
+    {
+      "code": "CS101",
+      "title": "Data Structures & Algorithms",
+      "instructor": "Dr. Maya Patel",
+      "enrollment": 115,
+      "required_type": "lecture_hall",
+      "required_equipment": ["projector"],
+      "preferred_slots": ["MON_09", "MON_11", "TUE_11"]
+    },
+    {
+      "code": "CS161",
+      "title": "Operating Systems Lab",
+      "instructor": "Prof. Alan Chen",
+      "enrollment": 36,
+      "required_type": "computer_lab",
+      "required_equipment": ["workstations", "projector"],
+      "preferred_slots": ["MON_11", "MON_14", "TUE_09"]
+    },
+    {
+      "code": "CS182",
+      "title": "Machine Learning Studio",
+      "instructor": "Prof. Alan Chen",
+      "enrollment": 38,
+      "required_type": "computer_lab",
+      "required_equipment": ["workstations", "gpu"],
+      "preferred_slots": ["MON_11", "MON_14", "TUE_11"]
+    },
+    {
+      "code": "CS124",
+      "title": "Parallel Computing Workshop",
+      "instructor": "Dr. Nadia Hassan",
+      "enrollment": 26,
+      "required_type": "computer_lab",
+      "required_equipment": ["workstations"],
+      "preferred_slots": ["MON_14", "TUE_09", "TUE_14"]
+    },
+    {
+      "code": "AI210",
+      "title": "AI Ethics & Policy Seminar",
+      "instructor": "Dr. Nadia Hassan",
+      "enrollment": 24,
+      "required_type": "seminar",
+      "required_equipment": ["whiteboard"],
+      "preferred_slots": ["MON_09", "TUE_09", "TUE_14"]
+    },
+    {
+      "code": "STAT110",
+      "title": "Probability & Statistical Inference",
+      "instructor": "Prof. David Kim",
+      "enrollment": 165,
+      "required_type": "lecture_hall",
+      "required_equipment": ["projector", "mic"],
+      "preferred_slots": ["MON_09", "TUE_09", "TUE_14"]
+    },
+    {
+      "code": "ENG205",
+      "title": "Technical Communication Seminar",
+      "instructor": "Dr. Elena Rostova",
+      "enrollment": 42,
+      "required_type": "seminar",
+      "required_equipment": ["projector", "whiteboard"],
+      "preferred_slots": ["MON_11", "MON_14", "TUE_11"]
+    }
+  ]
+}
