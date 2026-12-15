@@ -21,8 +21,8 @@
       "name": "Peabody Museum of Natural History",
       "type": "building",
       "category": "Museum",
-      "x": 155,
-      "y": 145
+      "x": 162,
+      "y": 125
     },
     {
       "id": "biological_labs",
@@ -37,7 +37,7 @@
       "name": "Harvard Law School (Langdell Hall)",
       "type": "building",
       "category": "Academic",
-      "x": 200,
+      "x": 210,
       "y": 315
     },
     {
@@ -109,8 +109,8 @@
       "name": "Lamont Library",
       "type": "building",
       "category": "Library",
-      "x": 590,
-      "y": 175
+      "x": 595,
+      "y": 162
     },
     {
       "id": "old_yard",
@@ -166,15 +166,15 @@
       "type": "building",
       "category": "Academic",
       "x": 410,
-      "y": 540
+      "y": 535
     },
     {
       "id": "kennedy_school",
       "name": "Harvard Kennedy School",
       "type": "building",
       "category": "Academic",
-      "x": 700,
-      "y": 555
+      "x": 695,
+      "y": 520
     },
     {
       "id": "adams_house",
@@ -182,15 +182,15 @@
       "type": "building",
       "category": "Residence",
       "x": 670,
-      "y": 265
+      "y": 285
     },
     {
       "id": "lowell_house",
       "name": "Lowell House",
       "type": "building",
       "category": "Residence",
-      "x": 755,
-      "y": 315
+      "x": 735,
+      "y": 325
     },
     {
       "id": "quincy_house",
@@ -205,8 +205,8 @@
       "name": "Leverett House",
       "type": "building",
       "category": "Residence",
-      "x": 835,
-      "y": 245
+      "x": 840,
+      "y": 285
     },
     {
       "id": "malkin_athletic_center",
@@ -229,16 +229,16 @@
       "name": "Kirkland House",
       "type": "building",
       "category": "Residence",
-      "x": 745,
-      "y": 470
+      "x": 720,
+      "y": 475
     },
     {
       "id": "eliot_house",
       "name": "Eliot House",
       "type": "building",
       "category": "Residence",
-      "x": 805,
-      "y": 510
+      "x": 775,
+      "y": 530
     },
     {
       "id": "weld_boathouse",
@@ -253,8 +253,8 @@
       "name": "Dunster House",
       "type": "building",
       "category": "Residence",
-      "x": 935,
-      "y": 215
+      "x": 948,
+      "y": 205
     },
     {
       "id": "mather_house",
@@ -265,20 +265,28 @@
       "y": 125
     },
     {
-      "id": "ix_oxford_divinity",
-      "name": "Oxford St & Divinity Ave",
+      "id": "ix_divinity_oxford",
+      "name": "Divinity Ave & Oxford St",
       "type": "intersection",
       "category": "Intersection",
-      "x": 185,
-      "y": 95
+      "x": 212,
+      "y": 92
+    },
+    {
+      "id": "ix_divinity_museum",
+      "name": "Divinity Ave & Peabody Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 170,
+      "y": 102
     },
     {
       "id": "ix_oxford_museum",
       "name": "Oxford St & Museum Path",
       "type": "intersection",
       "category": "Intersection",
-      "x": 225,
-      "y": 145
+      "x": 232,
+      "y": 135
     },
     {
       "id": "ix_oxford_kirkland",
@@ -289,12 +297,28 @@
       "y": 195
     },
     {
+      "id": "ix_oxford_seas",
+      "name": "SEAS Courtyard Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 218,
+      "y": 205
+    },
+    {
       "id": "ix_oxford_law",
-      "name": "Oxford St & Law School Path",
+      "name": "Oxford St & Science Center West",
       "type": "intersection",
       "category": "Intersection",
       "x": 290,
       "y": 275
+    },
+    {
+      "id": "ix_law_east_path",
+      "name": "Law School East Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 250,
+      "y": 305
     },
     {
       "id": "ix_cambridge_peabody",
@@ -313,12 +337,44 @@
       "y": 385
     },
     {
+      "id": "ix_law_south_path",
+      "name": "Law School South Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 242,
+      "y": 360
+    },
+    {
       "id": "ix_mass_ave_common",
       "name": "Massachusetts Ave & Garden St",
       "type": "intersection",
       "category": "Intersection",
       "x": 355,
       "y": 388
+    },
+    {
+      "id": "ix_plaza_south",
+      "name": "The Plaza & Cambridge St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 330,
+      "y": 285
+    },
+    {
+      "id": "ix_kirkland_gund",
+      "name": "Quincy St & Kirkland St (Gund Hall)",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 358,
+      "y": 112
+    },
+    {
+      "id": "ix_cambridge_fire",
+      "name": "Cambridge St & Broadway",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 435,
+      "y": 128
     },
     {
       "id": "ix_yard_west_gate",
@@ -337,6 +393,22 @@
       "y": 175
     },
     {
+      "id": "ix_yard_ne",
+      "name": "Harvard Yard Northeast Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 555,
+      "y": 195
+    },
+    {
+      "id": "ix_yard_south",
+      "name": "Harvard Yard South Path",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 520,
+      "y": 312
+    },
+    {
       "id": "ix_quincy_mass_ave",
       "name": "Quincy St & Massachusetts Ave",
       "type": "intersection",
@@ -353,12 +425,60 @@
       "y": 225
     },
     {
+      "id": "ix_mass_ave_mid",
+      "name": "Massachusetts Ave & Linden St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 608,
+      "y": 285
+    },
+    {
       "id": "ix_harvard_sq_jfk",
       "name": "Harvard Square & JFK St",
       "type": "intersection",
       "category": "Intersection",
       "x": 530,
       "y": 398
+    },
+    {
+      "id": "ix_brattle_sq",
+      "name": "Brattle Square",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 498,
+      "y": 435
+    },
+    {
+      "id": "ix_brattle_appian",
+      "name": "Brattle St & Appian Way",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 435,
+      "y": 485
+    },
+    {
+      "id": "ix_garden_mid",
+      "name": "Garden St & Waterhouse St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 342,
+      "y": 465
+    },
+    {
+      "id": "ix_garden_mason",
+      "name": "Garden St & Mason St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 318,
+      "y": 608
+    },
+    {
+      "id": "ix_mason_appian",
+      "name": "Mason St & Appian Way",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 372,
+      "y": 575
     },
     {
       "id": "ix_mt_auburn_holyoke",
@@ -385,6 +505,14 @@
       "y": 235
     },
     {
+      "id": "ix_mt_auburn_dewolfe",
+      "name": "Mt Auburn St & DeWolfe St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 785,
+      "y": 195
+    },
+    {
       "id": "ix_holyoke_mac",
       "name": "Holyoke St & South St",
       "type": "intersection",
@@ -393,44 +521,84 @@
       "y": 390
     },
     {
+      "id": "ix_mill_plympton",
+      "name": "Mill St & Plympton St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 780,
+      "y": 365
+    },
+    {
+      "id": "ix_plympton_quincy",
+      "name": "Plympton St & Cowperthwaite St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 770,
+      "y": 275
+    },
+    {
+      "id": "ix_jfk_mt_auburn",
+      "name": "JFK St & Mt Auburn St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 565,
+      "y": 435
+    },
+    {
       "id": "ix_jfk_eliot",
       "name": "JFK St & Eliot St",
       "type": "intersection",
       "category": "Intersection",
       "x": 605,
-      "y": 505
+      "y": 475
     },
     {
       "id": "ix_eliot_hks",
-      "name": "Eliot St & JFK St (Kennedy School)",
+      "name": "JFK St & South St (Kennedy School)",
       "type": "intersection",
       "category": "Intersection",
-      "x": 685,
-      "y": 515
+      "x": 660,
+      "y": 505
     },
     {
-      "id": "ix_brattle_appian",
-      "name": "Brattle St & Appian Way",
+      "id": "ix_south_kirkland",
+      "name": "South St & Dunster St",
       "type": "intersection",
       "category": "Intersection",
-      "x": 435,
+      "x": 705,
+      "y": 460
+    },
+    {
+      "id": "ix_jfk_memorial",
+      "name": "JFK St & Memorial Dr",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 750,
+      "y": 545
+    },
+    {
+      "id": "ix_memorial_boathouse",
+      "name": "Memorial Dr & Weld Boathouse",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 835,
+      "y": 555
+    },
+    {
+      "id": "ix_memorial_eliot",
+      "name": "Memorial Dr & Eliot House",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 838,
       "y": 485
     },
     {
-      "id": "ix_garden_mason",
-      "name": "Garden St & Mason St",
-      "type": "intersection",
-      "category": "Intersection",
-      "x": 318,
-      "y": 608
-    },
-    {
       "id": "ix_memorial_winthrop",
-      "name": "Memorial Dr & Winthrop St",
+      "name": "Memorial Dr & Mill St",
       "type": "intersection",
       "category": "Intersection",
       "x": 840,
-      "y": 390
+      "y": 365
     },
     {
       "id": "ix_memorial_leverett",
@@ -438,96 +606,544 @@
       "type": "intersection",
       "category": "Intersection",
       "x": 840,
-      "y": 290
+      "y": 285
+    },
+    {
+      "id": "ix_memorial_dewolfe",
+      "name": "Memorial Dr & DeWolfe St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 875,
+      "y": 235
     },
     {
       "id": "ix_memorial_dunster",
       "name": "Memorial Dr & Dunster House",
       "type": "intersection",
       "category": "Intersection",
-      "x": 875,
-      "y": 235
+      "x": 955,
+      "y": 200
+    },
+    {
+      "id": "ix_memorial_mather",
+      "name": "Memorial Dr & Cowperthwaite St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 965,
+      "y": 145
+    },
+    {
+      "id": "ix_mt_auburn_jfk",
+      "name": "Mt Auburn St & JFK St",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 555,
+      "y": 392
+    },
+    {
+      "id": "ix_plympton_lowell",
+      "name": "Plympton St & Lowell House",
+      "type": "intersection",
+      "category": "Intersection",
+      "x": 705,
+      "y": 315
     }
   ],
   "edges": [
-    {"from": "biological_labs", "to": "ix_oxford_divinity", "weight": 84.0},
-    {"from": "ix_oxford_divinity", "to": "ix_oxford_museum", "weight": 92.0},
-    {"from": "ix_oxford_museum", "to": "peabody_museum", "weight": 101.0},
-    {"from": "ix_oxford_museum", "to": "ix_oxford_kirkland", "weight": 92.0},
-    {"from": "ix_oxford_kirkland", "to": "seas_engineering", "weight": 150.0},
-    {"from": "ix_oxford_kirkland", "to": "science_center", "weight": 109.0},
-    {"from": "ix_oxford_kirkland", "to": "ix_oxford_law", "weight": 120.0},
-    {"from": "ix_oxford_law", "to": "harvard_law_school", "weight": 142.0},
-    {"from": "ix_oxford_law", "to": "ix_cambridge_peabody", "weight": 104.0},
-    {"from": "harvard_law_school", "to": "ix_mass_ave_law", "weight": 142.0},
-
-    {"from": "grad_school_design", "to": "memorial_hall", "weight": 120.0},
-    {"from": "memorial_hall", "to": "ix_oxford_kirkland", "weight": 150.0},
-    {"from": "memorial_hall", "to": "science_center", "weight": 124.0},
-    {"from": "memorial_hall", "to": "harvard_art_museums", "weight": 187.0},
-
-    {"from": "science_center", "to": "ix_yard_west_gate", "weight": 34.0},
-    {"from": "science_center", "to": "ix_cambridge_peabody", "weight": 155.0},
-    {"from": "ix_cambridge_peabody", "to": "ix_mass_ave_law", "weight": 104.0},
-    {"from": "ix_cambridge_peabody", "to": "johnston_gate", "weight": 172.0},
-    {"from": "ix_mass_ave_law", "to": "ix_mass_ave_common", "weight": 122.0},
-    {"from": "ix_mass_ave_common", "to": "johnston_gate", "weight": 148.0},
-    {"from": "ix_mass_ave_common", "to": "radcliffe_institute", "weight": 252.0},
-
-    {"from": "ix_yard_west_gate", "to": "old_yard", "weight": 95.0},
-    {"from": "old_yard", "to": "johnston_gate", "weight": 105.0},
-    {"from": "old_yard", "to": "university_hall", "weight": 72.0},
-    {"from": "university_hall", "to": "tercentenary_theatre", "weight": 59.0},
-    {"from": "university_hall", "to": "widener_library", "weight": 113.0},
-    {"from": "tercentenary_theatre", "to": "widener_library", "weight": 72.0},
-    {"from": "tercentenary_theatre", "to": "ix_yard_north", "weight": 91.0},
-    {"from": "ix_yard_north", "to": "harvard_art_museums", "weight": 100.0},
-    {"from": "widener_library", "to": "lamont_library", "weight": 128.0},
-    {"from": "widener_library", "to": "smith_campus_center", "weight": 196.0},
-
-    {"from": "harvard_art_museums", "to": "carpenter_center", "weight": 82.0},
-    {"from": "carpenter_center", "to": "barker_center", "weight": 114.0},
-    {"from": "barker_center", "to": "lamont_library", "weight": 81.0},
-    {"from": "barker_center", "to": "ix_quincy_mass_ave", "weight": 56.0},
-    {"from": "lamont_library", "to": "ix_mass_ave_plympton", "weight": 97.0},
-    {"from": "ix_quincy_mass_ave", "to": "ix_mass_ave_plympton", "weight": 118.0},
-    {"from": "ix_mass_ave_plympton", "to": "smith_campus_center", "weight": 192.0},
-
-    {"from": "johnston_gate", "to": "harvard_square", "weight": 105.0},
-    {"from": "harvard_square", "to": "smith_campus_center", "weight": 97.0},
-    {"from": "harvard_square", "to": "ix_harvard_sq_jfk", "weight": 47.0},
-    {"from": "ix_harvard_sq_jfk", "to": "ix_brattle_appian", "weight": 185.0},
-    {"from": "ix_harvard_sq_jfk", "to": "ix_jfk_eliot", "weight": 187.0},
-
-    {"from": "ix_brattle_appian", "to": "grad_school_education", "weight": 87.0},
-    {"from": "grad_school_education", "to": "ix_garden_mason", "weight": 164.0},
-    {"from": "ix_garden_mason", "to": "radcliffe_institute", "weight": 69.0},
-
-    {"from": "smith_campus_center", "to": "ix_mt_auburn_holyoke", "weight": 70.0},
-    {"from": "ix_mt_auburn_holyoke", "to": "ix_mt_auburn_plympton", "weight": 122.0},
-    {"from": "ix_mt_auburn_holyoke", "to": "ix_holyoke_mac", "weight": 109.0},
-    {"from": "ix_mt_auburn_plympton", "to": "adams_house", "weight": 43.0},
-    {"from": "ix_mt_auburn_plympton", "to": "ix_mt_auburn_bow", "weight": 108.0},
-    {"from": "ix_mt_auburn_bow", "to": "quincy_house", "weight": 108.0},
-
-    {"from": "ix_holyoke_mac", "to": "malkin_athletic_center", "weight": 30.0},
-    {"from": "ix_holyoke_mac", "to": "lowell_house", "weight": 148.0},
-    {"from": "ix_holyoke_mac", "to": "winthrop_house", "weight": 107.0},
-    {"from": "lowell_house", "to": "quincy_house", "weight": 126.0},
-    {"from": "quincy_house", "to": "leverett_house", "weight": 67.0},
-    {"from": "leverett_house", "to": "ix_memorial_leverett", "weight": 65.0},
-
-    {"from": "winthrop_house", "to": "ix_memorial_winthrop", "weight": 127.0},
-    {"from": "winthrop_house", "to": "kirkland_house", "weight": 81.0},
-    {"from": "ix_jfk_eliot", "to": "ix_eliot_hks", "weight": 116.0},
-    {"from": "ix_eliot_hks", "to": "kennedy_school", "weight": 62.0},
-    {"from": "ix_eliot_hks", "to": "kirkland_house", "weight": 108.0},
-    {"from": "kirkland_house", "to": "eliot_house", "weight": 104.0},
-    {"from": "eliot_house", "to": "weld_boathouse", "weight": 92.0},
-    {"from": "weld_boathouse", "to": "ix_memorial_winthrop", "weight": 244.0},
-    {"from": "ix_memorial_winthrop", "to": "ix_memorial_leverett", "weight": 144.0},
-    {"from": "ix_memorial_leverett", "to": "ix_memorial_dunster", "weight": 94.0},
-    {"from": "ix_memorial_dunster", "to": "dunster_house", "weight": 91.0},
-    {"from": "dunster_house", "to": "mather_house", "weight": 130.0}
+    {
+      "from": "biological_labs",
+      "to": "ix_divinity_museum",
+      "weight": 72.9
+    },
+    {
+      "from": "ix_divinity_museum",
+      "to": "peabody_museum",
+      "weight": 34.9
+    },
+    {
+      "from": "ix_divinity_museum",
+      "to": "ix_divinity_oxford",
+      "weight": 61.8
+    },
+    {
+      "from": "ix_divinity_oxford",
+      "to": "ix_oxford_museum",
+      "weight": 67.9
+    },
+    {
+      "from": "ix_oxford_museum",
+      "to": "ix_oxford_kirkland",
+      "weight": 98.0
+    },
+    {
+      "from": "ix_oxford_kirkland",
+      "to": "ix_oxford_seas",
+      "weight": 68.8
+    },
+    {
+      "from": "ix_oxford_seas",
+      "to": "seas_engineering",
+      "weight": 81.1
+    },
+    {
+      "from": "ix_oxford_kirkland",
+      "to": "ix_oxford_law",
+      "weight": 119.9
+    },
+    {
+      "from": "ix_oxford_law",
+      "to": "ix_law_east_path",
+      "weight": 71.5
+    },
+    {
+      "from": "ix_law_east_path",
+      "to": "harvard_law_school",
+      "weight": 59.0
+    },
+    {
+      "from": "harvard_law_school",
+      "to": "ix_law_south_path",
+      "weight": 79.0
+    },
+    {
+      "from": "ix_law_south_path",
+      "to": "ix_mass_ave_law",
+      "weight": 53.7
+    },
+    {
+      "from": "ix_oxford_law",
+      "to": "ix_cambridge_peabody",
+      "weight": 103.1
+    },
+    {
+      "from": "grad_school_design",
+      "to": "ix_kirkland_gund",
+      "weight": 68.0
+    },
+    {
+      "from": "ix_kirkland_gund",
+      "to": "memorial_hall",
+      "weight": 51.5
+    },
+    {
+      "from": "memorial_hall",
+      "to": "ix_oxford_kirkland",
+      "weight": 149.1
+    },
+    {
+      "from": "memorial_hall",
+      "to": "science_center",
+      "weight": 123.1
+    },
+    {
+      "from": "memorial_hall",
+      "to": "ix_cambridge_fire",
+      "weight": 113.8
+    },
+    {
+      "from": "ix_cambridge_fire",
+      "to": "harvard_art_museums",
+      "weight": 73.0
+    },
+    {
+      "from": "science_center",
+      "to": "ix_yard_west_gate",
+      "weight": 33.7
+    },
+    {
+      "from": "science_center",
+      "to": "ix_plaza_south",
+      "weight": 78.8
+    },
+    {
+      "from": "ix_plaza_south",
+      "to": "ix_cambridge_peabody",
+      "weight": 76.2
+    },
+    {
+      "from": "ix_cambridge_peabody",
+      "to": "ix_mass_ave_law",
+      "weight": 103.5
+    },
+    {
+      "from": "ix_cambridge_peabody",
+      "to": "johnston_gate",
+      "weight": 171.6
+    },
+    {
+      "from": "ix_mass_ave_law",
+      "to": "ix_mass_ave_common",
+      "weight": 121.7
+    },
+    {
+      "from": "ix_mass_ave_common",
+      "to": "johnston_gate",
+      "weight": 147.3
+    },
+    {
+      "from": "ix_yard_west_gate",
+      "to": "old_yard",
+      "weight": 95.0
+    },
+    {
+      "from": "old_yard",
+      "to": "johnston_gate",
+      "weight": 104.5
+    },
+    {
+      "from": "old_yard",
+      "to": "university_hall",
+      "weight": 71.5
+    },
+    {
+      "from": "university_hall",
+      "to": "tercentenary_theatre",
+      "weight": 58.1
+    },
+    {
+      "from": "university_hall",
+      "to": "widener_library",
+      "weight": 112.3
+    },
+    {
+      "from": "tercentenary_theatre",
+      "to": "widener_library",
+      "weight": 71.5
+    },
+    {
+      "from": "tercentenary_theatre",
+      "to": "ix_yard_north",
+      "weight": 90.5
+    },
+    {
+      "from": "ix_yard_north",
+      "to": "harvard_art_museums",
+      "weight": 99.6
+    },
+    {
+      "from": "widener_library",
+      "to": "ix_yard_ne",
+      "weight": 69.8
+    },
+    {
+      "from": "ix_yard_ne",
+      "to": "lamont_library",
+      "weight": 74.2
+    },
+    {
+      "from": "widener_library",
+      "to": "ix_yard_south",
+      "weight": 135.0
+    },
+    {
+      "from": "ix_yard_south",
+      "to": "harvard_square",
+      "weight": 87.0
+    },
+    {
+      "from": "harvard_art_museums",
+      "to": "carpenter_center",
+      "weight": 82.0
+    },
+    {
+      "from": "carpenter_center",
+      "to": "barker_center",
+      "weight": 113.9
+    },
+    {
+      "from": "barker_center",
+      "to": "lamont_library",
+      "weight": 60.4
+    },
+    {
+      "from": "barker_center",
+      "to": "ix_quincy_mass_ave",
+      "weight": 55.7
+    },
+    {
+      "from": "lamont_library",
+      "to": "ix_quincy_mass_ave",
+      "weight": 89.2
+    },
+    {
+      "from": "ix_quincy_mass_ave",
+      "to": "ix_mass_ave_plympton",
+      "weight": 118.0
+    },
+    {
+      "from": "ix_mass_ave_plympton",
+      "to": "ix_mass_ave_mid",
+      "weight": 94.1
+    },
+    {
+      "from": "ix_mass_ave_mid",
+      "to": "smith_campus_center",
+      "weight": 98.0
+    },
+    {
+      "from": "johnston_gate",
+      "to": "harvard_square",
+      "weight": 104.9
+    },
+    {
+      "from": "harvard_square",
+      "to": "smith_campus_center",
+      "weight": 96.0
+    },
+    {
+      "from": "harvard_square",
+      "to": "ix_harvard_sq_jfk",
+      "weight": 47.0
+    },
+    {
+      "from": "ix_harvard_sq_jfk",
+      "to": "ix_brattle_sq",
+      "weight": 70.0
+    },
+    {
+      "from": "ix_brattle_sq",
+      "to": "ix_brattle_appian",
+      "weight": 115.1
+    },
+    {
+      "from": "ix_brattle_appian",
+      "to": "grad_school_education",
+      "weight": 80.0
+    },
+    {
+      "from": "grad_school_education",
+      "to": "ix_mason_appian",
+      "weight": 78.9
+    },
+    {
+      "from": "ix_mason_appian",
+      "to": "ix_garden_mason",
+      "weight": 90.5
+    },
+    {
+      "from": "ix_garden_mason",
+      "to": "radcliffe_institute",
+      "weight": 68.7
+    },
+    {
+      "from": "radcliffe_institute",
+      "to": "ix_garden_mid",
+      "weight": 140.2
+    },
+    {
+      "from": "ix_garden_mid",
+      "to": "ix_mass_ave_common",
+      "weight": 111.7
+    },
+    {
+      "from": "smith_campus_center",
+      "to": "ix_mt_auburn_holyoke",
+      "weight": 69.4
+    },
+    {
+      "from": "ix_mt_auburn_holyoke",
+      "to": "ix_mt_auburn_plympton",
+      "weight": 121.8
+    },
+    {
+      "from": "ix_mt_auburn_plympton",
+      "to": "adams_house",
+      "weight": 14.3
+    },
+    {
+      "from": "ix_mt_auburn_plympton",
+      "to": "ix_mt_auburn_bow",
+      "weight": 107.3
+    },
+    {
+      "from": "ix_mt_auburn_bow",
+      "to": "ix_mt_auburn_dewolfe",
+      "weight": 115.3
+    },
+    {
+      "from": "ix_mt_auburn_dewolfe",
+      "to": "quincy_house",
+      "weight": 57.7
+    },
+    {
+      "from": "quincy_house",
+      "to": "ix_plympton_quincy",
+      "weight": 64.0
+    },
+    {
+      "from": "ix_plympton_quincy",
+      "to": "lowell_house",
+      "weight": 87.3
+    },
+    {
+      "from": "lowell_house",
+      "to": "ix_mill_plympton",
+      "weight": 86.1
+    },
+    {
+      "from": "ix_mt_auburn_holyoke",
+      "to": "ix_holyoke_mac",
+      "weight": 109.0
+    },
+    {
+      "from": "ix_holyoke_mac",
+      "to": "malkin_athletic_center",
+      "weight": 29.5
+    },
+    {
+      "from": "ix_holyoke_mac",
+      "to": "winthrop_house",
+      "weight": 106.3
+    },
+    {
+      "from": "winthrop_house",
+      "to": "ix_mill_plympton",
+      "weight": 80.0
+    },
+    {
+      "from": "ix_mill_plympton",
+      "to": "ix_memorial_winthrop",
+      "weight": 85.8
+    },
+    {
+      "from": "ix_harvard_sq_jfk",
+      "to": "ix_jfk_mt_auburn",
+      "weight": 72.9
+    },
+    {
+      "from": "ix_jfk_mt_auburn",
+      "to": "ix_jfk_eliot",
+      "weight": 80.9
+    },
+    {
+      "from": "ix_jfk_eliot",
+      "to": "ix_eliot_hks",
+      "weight": 89.6
+    },
+    {
+      "from": "ix_eliot_hks",
+      "to": "kennedy_school",
+      "weight": 54.5
+    },
+    {
+      "from": "ix_eliot_hks",
+      "to": "ix_south_kirkland",
+      "weight": 91.1
+    },
+    {
+      "from": "ix_south_kirkland",
+      "to": "ix_holyoke_mac",
+      "weight": 104.2
+    },
+    {
+      "from": "ix_south_kirkland",
+      "to": "kirkland_house",
+      "weight": 30.4
+    },
+    {
+      "from": "ix_eliot_hks",
+      "to": "ix_jfk_memorial",
+      "weight": 140.9
+    },
+    {
+      "from": "ix_jfk_memorial",
+      "to": "eliot_house",
+      "weight": 41.7
+    },
+    {
+      "from": "ix_jfk_memorial",
+      "to": "ix_memorial_boathouse",
+      "weight": 122.4
+    },
+    {
+      "from": "ix_memorial_boathouse",
+      "to": "weld_boathouse",
+      "weight": 16.0
+    },
+    {
+      "from": "ix_memorial_boathouse",
+      "to": "ix_memorial_eliot",
+      "weight": 100.2
+    },
+    {
+      "from": "ix_memorial_eliot",
+      "to": "eliot_house",
+      "weight": 110.8
+    },
+    {
+      "from": "ix_memorial_eliot",
+      "to": "ix_memorial_winthrop",
+      "weight": 171.7
+    },
+    {
+      "from": "ix_memorial_winthrop",
+      "to": "ix_memorial_leverett",
+      "weight": 114.4
+    },
+    {
+      "from": "ix_memorial_leverett",
+      "to": "leverett_house",
+      "weight": 0.0
+    },
+    {
+      "from": "leverett_house",
+      "to": "ix_plympton_quincy",
+      "weight": 101.2
+    },
+    {
+      "from": "ix_memorial_leverett",
+      "to": "ix_memorial_dewolfe",
+      "weight": 87.3
+    },
+    {
+      "from": "ix_memorial_dewolfe",
+      "to": "ix_mt_auburn_dewolfe",
+      "weight": 140.9
+    },
+    {
+      "from": "ix_memorial_dewolfe",
+      "to": "ix_memorial_dunster",
+      "weight": 124.9
+    },
+    {
+      "from": "ix_memorial_dunster",
+      "to": "dunster_house",
+      "weight": 12.4
+    },
+    {
+      "from": "ix_memorial_dunster",
+      "to": "ix_memorial_mather",
+      "weight": 80.0
+    },
+    {
+      "from": "ix_memorial_mather",
+      "to": "mather_house",
+      "weight": 40.5
+    },
+    {
+      "from": "ix_jfk_mt_auburn",
+      "to": "ix_mt_auburn_jfk",
+      "weight": 63.2
+    },
+    {
+      "from": "ix_mt_auburn_jfk",
+      "to": "ix_mt_auburn_holyoke",
+      "weight": 97.3
+    },
+    {
+      "from": "ix_mt_auburn_jfk",
+      "to": "ix_harvard_sq_jfk",
+      "weight": 36.8
+    },
+    {
+      "from": "ix_mt_auburn_plympton",
+      "to": "ix_plympton_lowell",
+      "weight": 57.7
+    },
+    {
+      "from": "ix_plympton_lowell",
+      "to": "lowell_house",
+      "weight": 45.3
+    }
   ]
 }
