@@ -204,23 +204,136 @@
         </div>
       </section>
 
-      <!-- Module 3: Smart Parking (Placeholder) -->
+      <!-- Module 3: Smart Parking -->
       <section id="module-parking" class="module-view" aria-labelledby="park-heading">
-        <header class="module-header">
+        <header class="module-header parking-header">
           <div>
             <h2 id="park-heading">Smart Parking</h2>
-            <p class="module-desc">Intelligent campus parking space allocation module.</p>
+            <p class="module-desc">Find the optimal available campus parking lot and spot using Greedy Optimization.</p>
+          </div>
+          <div class="parking-header-actions">
+            <button type="button" id="parking-reset-btn" class="btn-secondary">
+              Reset Demo Lots
+            </button>
           </div>
         </header>
 
-        <div class="card placeholder-card">
-          <div class="placeholder-icon" aria-hidden="true">&#128663;</div>
-          <h3>Smart Parking Module</h3>
-          <p>
-            This module will help drivers locate and reserve available parking spaces across
-            campus lots based on availability and proximity criteria.
-          </p>
-          <span class="status-pill">Module Placeholder — Pending Integration</span>
+        <div class="parking-workspace">
+          <!-- Parking Controls & Greedy Recommendation Panel -->
+          <div class="control-panel">
+            <form id="parking-form" class="card route-form" novalidate>
+              <div class="form-group">
+                <label for="parking-destination-select">Target Campus Building</label>
+                <select id="parking-destination-select" name="destination" required>
+                  <option value="">Select destination building...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="parking-spot-type-select">Spot Type Preference</label>
+                <select id="parking-spot-type-select" name="spot_type">
+                  <option value="any">Any Available Spot</option>
+                  <option value="standard">Standard</option>
+                  <option value="ev">EV Charging</option>
+                  <option value="accessible">Accessible</option>
+                  <option value="faculty">Faculty / Staff</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="parking-preference-select">Optimization Criteria</label>
+                <select id="parking-preference-select" name="preference">
+                  <option value="balanced">Balanced (Distance + Availability)</option>
+                  <option value="nearest">Nearest Walking Distance</option>
+                  <option value="max_availability">Maximum Availability</option>
+                </select>
+              </div>
+
+              <label class="checkbox-row" for="parking-auto-reserve">
+                <input type="checkbox" id="parking-auto-reserve" />
+                <span>Reserve assigned spot automatically</span>
+              </label>
+
+              <button type="submit" id="find-parking-btn" class="btn-primary">
+                Find Best Parking
+              </button>
+            </form>
+
+            <!-- Error Banner -->
+            <div id="parking-error" class="alert-error hidden" role="alert"></div>
+
+            <!-- Recommended Lot & Spot Card -->
+            <div id="parking-recommendation" class="card route-summary hidden">
+              <div class="summary-header">
+                <h3>Best Parking Match</h3>
+                <span class="badge-algo" id="parking-algorithm">Greedy Optimization</span>
+              </div>
+
+              <div class="parking-best-banner">
+                <div>
+                  <div class="parking-best-lot" id="parking-rec-lot">—</div>
+                  <div class="parking-best-zone" id="parking-rec-zone">—</div>
+                </div>
+                <div class="spot-badge" id="parking-assigned-spot">—</div>
+              </div>
+
+              <dl class="summary-stats">
+                <div class="stat-item">
+                  <dt>Walking Distance</dt>
+                  <dd id="parking-rec-distance" class="stat-highlight">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Matching Available</dt>
+                  <dd id="parking-rec-available">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Greedy Score / Cost</dt>
+                  <dd id="parking-rec-score">—</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Spot Type / Rate</dt>
+                  <dd id="parking-rec-meta">—</dd>
+                </div>
+              </dl>
+
+              <div class="parking-score-note" id="parking-score-breakdown"></div>
+
+              <div class="parking-reserve-row">
+                <button type="button" id="parking-reserve-btn" class="btn-secondary">
+                  Reserve Assigned Spot
+                </button>
+                <span id="parking-reserved-status" class="reserved-pill hidden">Reserved</span>
+              </div>
+
+              <div class="steps-section">
+                <h4>Ranked Alternatives</h4>
+                <ol id="parking-alternatives-list" class="parking-alternatives"></ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Campus Parking Lots Grid -->
+          <div class="card lots-panel">
+            <div class="map-toolbar">
+              <div class="lots-panel-title">
+                <h3>Live Campus Parking Lots</h3>
+                <span id="parking-summary-totals" class="lots-totals-text">Loading lot status...</span>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item">
+                  <span class="dot dot-start"></span> Open
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-warn"></span> Busy
+                </span>
+                <span class="legend-item">
+                  <span class="dot dot-end"></span> Full
+                </span>
+              </div>
+            </div>
+
+            <div id="parking-lots-grid" class="parking-lots-grid"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -228,5 +341,6 @@
 
   <script src="js/app.js"></script>
   <script src="js/navigation.js"></script>
+  <script src="js/parking.js"></script>
 </body>
 </html>

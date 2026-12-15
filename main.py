@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from modules.navigation import find_route, load_campus_graph
+from modules.parking import find_best_parking, get_parking_manager, reset_parking_manager
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -19,6 +20,21 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 def get_navigation_route(start_id: str, destination_id: str) -> dict[str, Any]:
     """Backend integration helper that delegates to the Navigation A* module."""
     return find_route(start_id, destination_id)
+
+
+def get_parking_recommendation(
+    destination_id: str,
+    spot_type: str = "any",
+    preference: str = "balanced",
+    reserve: bool = False,
+) -> dict[str, Any]:
+    """Backend integration helper that delegates to the Smart Parking Greedy module."""
+    return find_best_parking(
+        destination_id=destination_id,
+        spot_type=spot_type,
+        preference=preference,
+        reserve=reserve,
+    )
 
 
 class SmartCampusRequestHandler(BaseHTTPRequestHandler):
@@ -62,6 +78,28 @@ class SmartCampusRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _read_json_body(self) -> dict[str, Any] | None:
+        """Read and decode a JSON object request body, returning None on malformed input."""
+        try:
+            content_length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(content_length)
+            payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+        except (ValueError, json.JSONDecodeError):
+            self._send_json(
+                {"found": False, "error": "Invalid JSON request body."},
+                status=HTTPStatus.BAD_REQUEST,
+            )
+            return None
+
+        if not isinstance(payload, dict):
+            self._send_json(
+                {"found": False, "error": "JSON request body must be an object."},
+                status=HTTPStatus.BAD_REQUEST,
+            )
+            return None
+
+        return payload
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
 
@@ -83,21 +121,23 @@ class SmartCampusRequestHandler(BaseHTTPRequestHandler):
             self._send_json(result, status=status)
             return
 
+        if parsed.path == "/api/parking/lots":
+            manager = get_parking_manager()
+            self._send_json({
+                "metadata": manager.metadata,
+                "destinations": manager.get_destinations(),
+                "lots": manager.get_lots_summary(),
+            })
+            return
+
         self._serve_static_file(parsed.path)
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
 
         if parsed.path == "/api/navigate":
-            try:
-                content_length = int(self.headers.get("Content-Length", "0"))
-                raw_body = self.rfile.read(content_length)
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
-            except (ValueError, json.JSONDecodeError):
-                self._send_json(
-                    {"found": False, "error": "Invalid JSON request body."},
-                    status=HTTPStatus.BAD_REQUEST,
-                )
+            payload = self._read_json_body()
+            if payload is None:
                 return
 
             start_id = payload.get("start", "")
@@ -105,6 +145,61 @@ class SmartCampusRequestHandler(BaseHTTPRequestHandler):
             result = get_navigation_route(start_id, destination_id)
             status = HTTPStatus.OK if result["found"] else HTTPStatus.BAD_REQUEST
             self._send_json(result, status=status)
+            return
+
+        if parsed.path == "/api/parking/find":
+            payload = self._read_json_body()
+            if payload is None:
+                return
+
+            destination_id = payload.get("destination", payload.get("destination_id", ""))
+            spot_type = payload.get("spot_type", "any")
+            preference = payload.get("preference", "balanced")
+            reserve = bool(payload.get("reserve", False))
+
+            result = get_parking_recommendation(
+                destination_id=destination_id,
+                spot_type=spot_type,
+                preference=preference,
+                reserve=reserve,
+            )
+            is_input_error = not result["found"] and result["evaluated_lots_count"] == 0
+            status = HTTPStatus.BAD_REQUEST if is_input_error else HTTPStatus.OK
+            self._send_json(result, status=status)
+            return
+
+        if parsed.path == "/api/parking/toggle":
+            payload = self._read_json_body()
+            if payload is None:
+                return
+
+            manager = get_parking_manager()
+            lot_id = str(payload.get("lot_id", "")).strip()
+            action = str(payload.get("action", "occupy")).strip().lower()
+            spot_type = str(payload.get("spot_type", "any")).strip().lower()
+            spot_id = payload.get("spot_id")
+
+            if action == "reserve" and spot_id:
+                result = manager.reserve_spot(lot_id, str(spot_id))
+            else:
+                result = manager.toggle_spot(
+                    lot_id=lot_id,
+                    action=action,
+                    spot_type=spot_type,
+                    spot_id=str(spot_id) if spot_id is not None else None,
+                )
+
+            result["lots"] = manager.get_lots_summary()
+            status = HTTPStatus.OK if result.get("success") else HTTPStatus.BAD_REQUEST
+            self._send_json(result, status=status)
+            return
+
+        if parsed.path == "/api/parking/reset":
+            manager = reset_parking_manager()
+            self._send_json({
+                "success": True,
+                "lots": manager.get_lots_summary(),
+            })
             return
 
         self.send_error(HTTPStatus.NOT_FOUND, "Endpoint not found")

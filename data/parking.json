@@ -1,0 +1,1003 @@
+{
+  "metadata": {
+    "campus_name": "Harvard University Campus",
+    "distance_unit": "meters",
+    "currency": "USD",
+    "spot_types": [
+      "standard",
+      "ev",
+      "accessible",
+      "faculty"
+    ],
+    "preferences": [
+      "balanced",
+      "nearest",
+      "max_availability"
+    ],
+    "notes": "Sample campus parking dataset aligned with campus_map.json building IDs and realistic walking distances."
+  },
+  "destinations": [
+    {
+      "id": "adams_house",
+      "name": "Adams House",
+      "category": "Residence"
+    },
+    {
+      "id": "barker_center",
+      "name": "Barker Center",
+      "category": "Academic"
+    },
+    {
+      "id": "biological_labs",
+      "name": "Biological Laboratories",
+      "category": "Academic"
+    },
+    {
+      "id": "carpenter_center",
+      "name": "Carpenter Center / Faculty Club",
+      "category": "Academic"
+    },
+    {
+      "id": "dunster_house",
+      "name": "Dunster House",
+      "category": "Residence"
+    },
+    {
+      "id": "eliot_house",
+      "name": "Eliot House",
+      "category": "Residence"
+    },
+    {
+      "id": "grad_school_design",
+      "name": "Graduate School of Design (Gund Hall)",
+      "category": "Academic"
+    },
+    {
+      "id": "grad_school_education",
+      "name": "Graduate School of Education",
+      "category": "Academic"
+    },
+    {
+      "id": "harvard_art_museums",
+      "name": "Harvard Art Museums",
+      "category": "Museum"
+    },
+    {
+      "id": "kennedy_school",
+      "name": "Harvard Kennedy School",
+      "category": "Academic"
+    },
+    {
+      "id": "harvard_law_school",
+      "name": "Harvard Law School (Langdell Hall)",
+      "category": "Academic"
+    },
+    {
+      "id": "radcliffe_institute",
+      "name": "Harvard Radcliffe Institute (Radcliffe Yard)",
+      "category": "Academic"
+    },
+    {
+      "id": "harvard_square",
+      "name": "Harvard Square",
+      "category": "Transit"
+    },
+    {
+      "id": "johnston_gate",
+      "name": "Johnston Gate (Peabody St)",
+      "category": "Gate"
+    },
+    {
+      "id": "kirkland_house",
+      "name": "Kirkland House",
+      "category": "Residence"
+    },
+    {
+      "id": "lamont_library",
+      "name": "Lamont Library",
+      "category": "Library"
+    },
+    {
+      "id": "leverett_house",
+      "name": "Leverett House",
+      "category": "Residence"
+    },
+    {
+      "id": "lowell_house",
+      "name": "Lowell House",
+      "category": "Residence"
+    },
+    {
+      "id": "malkin_athletic_center",
+      "name": "Malkin Athletic Center",
+      "category": "Athletics"
+    },
+    {
+      "id": "mather_house",
+      "name": "Mather House",
+      "category": "Residence"
+    },
+    {
+      "id": "memorial_hall",
+      "name": "Memorial Hall / Sanders Theatre",
+      "category": "Academic"
+    },
+    {
+      "id": "old_yard",
+      "name": "Old Yard",
+      "category": "Landmark"
+    },
+    {
+      "id": "peabody_museum",
+      "name": "Peabody Museum of Natural History",
+      "category": "Museum"
+    },
+    {
+      "id": "quincy_house",
+      "name": "Quincy House",
+      "category": "Residence"
+    },
+    {
+      "id": "seas_engineering",
+      "name": "School of Engineering & Applied Sciences (SEAS)",
+      "category": "Academic"
+    },
+    {
+      "id": "science_center",
+      "name": "Science Center (The Plaza)",
+      "category": "Academic"
+    },
+    {
+      "id": "smith_campus_center",
+      "name": "Smith Campus Center / Information",
+      "category": "Administration"
+    },
+    {
+      "id": "tercentenary_theatre",
+      "name": "Tercentenary Theatre / Memorial Church",
+      "category": "Landmark"
+    },
+    {
+      "id": "university_hall",
+      "name": "University Hall",
+      "category": "Administration"
+    },
+    {
+      "id": "weld_boathouse",
+      "name": "Weld Boathouse",
+      "category": "Athletics"
+    },
+    {
+      "id": "widener_library",
+      "name": "Widener Library",
+      "category": "Library"
+    },
+    {
+      "id": "winthrop_house",
+      "name": "Winthrop House",
+      "category": "Residence"
+    }
+  ],
+  "lots": [
+    {
+      "id": "oxford_garage",
+      "name": "Oxford Street Garage",
+      "zone": "North Science & Museums",
+      "nearest_node_id": "science_center",
+      "nearest_building_name": "Science Center (The Plaza)",
+      "covered": true,
+      "hourly_rate": 4.5,
+      "walking_distances": {
+        "adams_house": 711,
+        "barker_center": 547,
+        "biological_labs": 417,
+        "carpenter_center": 433,
+        "dunster_house": 1201,
+        "eliot_house": 941,
+        "grad_school_design": 284,
+        "grad_school_education": 698,
+        "harvard_art_museums": 351,
+        "kennedy_school": 791,
+        "harvard_law_school": 411,
+        "radcliffe_institute": 673,
+        "harvard_square": 379,
+        "johnston_gate": 274,
+        "kirkland_house": 837,
+        "lamont_library": 482,
+        "leverett_house": 951,
+        "lowell_house": 803,
+        "malkin_athletic_center": 685,
+        "mather_house": 1331,
+        "memorial_hall": 164,
+        "old_yard": 169,
+        "peabody_museum": 342,
+        "quincy_house": 884,
+        "seas_engineering": 299,
+        "science_center": 40,
+        "smith_campus_center": 476,
+        "tercentenary_theatre": 300,
+        "university_hall": 241,
+        "weld_boathouse": 1033,
+        "widener_library": 354,
+        "winthrop_house": 762
+      },
+      "spots": [
+        {
+          "id": "OXF-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-03",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-04",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-05",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-06",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-07",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-08",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-09",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "OXF-STD-10",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "OXF-STD-11",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "OXF-STD-12",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "OXF-EV-01",
+          "type": "ev",
+          "occupied": true
+        },
+        {
+          "id": "OXF-EV-02",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "OXF-EV-03",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "OXF-ACC-01",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "OXF-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "OXF-FAC-01",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "OXF-FAC-02",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "OXF-FAC-03",
+          "type": "faculty",
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "law_north_lot",
+      "name": "Everett / Law School North Lot",
+      "zone": "Law & Engineering",
+      "nearest_node_id": "harvard_law_school",
+      "nearest_building_name": "Harvard Law School (Langdell Hall)",
+      "covered": false,
+      "hourly_rate": 3.5,
+      "walking_distances": {
+        "adams_house": 884,
+        "barker_center": 830,
+        "biological_labs": 565,
+        "carpenter_center": 716,
+        "dunster_house": 1374,
+        "eliot_house": 1114,
+        "grad_school_design": 567,
+        "grad_school_education": 784,
+        "harvard_art_museums": 634,
+        "kennedy_school": 964,
+        "harvard_law_school": 35,
+        "radcliffe_institute": 551,
+        "harvard_square": 552,
+        "johnston_gate": 447,
+        "kirkland_house": 1010,
+        "lamont_library": 848,
+        "leverett_house": 1124,
+        "lowell_house": 976,
+        "malkin_athletic_center": 858,
+        "mather_house": 1504,
+        "memorial_hall": 447,
+        "old_yard": 535,
+        "peabody_museum": 490,
+        "quincy_house": 1057,
+        "seas_engineering": 447,
+        "science_center": 406,
+        "smith_campus_center": 649,
+        "tercentenary_theatre": 666,
+        "university_hall": 607,
+        "weld_boathouse": 1206,
+        "widener_library": 720,
+        "winthrop_house": 935
+      },
+      "spots": [
+        {
+          "id": "LAW-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-03",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-04",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-05",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-06",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-07",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-08",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-09",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "LAW-STD-10",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "LAW-EV-01",
+          "type": "ev",
+          "occupied": true
+        },
+        {
+          "id": "LAW-EV-02",
+          "type": "ev",
+          "occupied": true
+        },
+        {
+          "id": "LAW-ACC-01",
+          "type": "accessible",
+          "occupied": true
+        },
+        {
+          "id": "LAW-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "LAW-FAC-01",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "LAW-FAC-02",
+          "type": "faculty",
+          "occupied": true
+        }
+      ]
+    },
+    {
+      "id": "broadway_surface_lot",
+      "name": "Broadway & Quincy Surface Lot",
+      "zone": "Arts & Central Yard",
+      "nearest_node_id": "harvard_art_museums",
+      "nearest_building_name": "Harvard Art Museums",
+      "covered": false,
+      "hourly_rate": 3.0,
+      "walking_distances": {
+        "adams_house": 739,
+        "barker_center": 241,
+        "biological_labs": 650,
+        "carpenter_center": 127,
+        "dunster_house": 1229,
+        "eliot_house": 975,
+        "grad_school_design": 352,
+        "grad_school_education": 896,
+        "harvard_art_museums": 45,
+        "kennedy_school": 989,
+        "harvard_law_school": 644,
+        "radcliffe_institute": 872,
+        "harvard_square": 577,
+        "johnston_gate": 472,
+        "kirkland_house": 871,
+        "lamont_library": 322,
+        "leverett_house": 979,
+        "lowell_house": 831,
+        "malkin_athletic_center": 713,
+        "mather_house": 1359,
+        "memorial_hall": 232,
+        "old_yard": 367,
+        "peabody_museum": 575,
+        "quincy_house": 912,
+        "seas_engineering": 532,
+        "science_center": 356,
+        "smith_campus_center": 504,
+        "tercentenary_theatre": 236,
+        "university_hall": 295,
+        "weld_boathouse": 1067,
+        "widener_library": 308,
+        "winthrop_house": 790
+      },
+      "spots": [
+        {
+          "id": "BRW-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "BRW-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "BRW-STD-03",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "BRW-STD-04",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "BRW-STD-05",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-06",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-07",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-08",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-09",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-10",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-11",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-STD-12",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "BRW-EV-01",
+          "type": "ev",
+          "occupied": true
+        },
+        {
+          "id": "BRW-EV-02",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "BRW-EV-03",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "BRW-EV-04",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "BRW-ACC-01",
+          "type": "accessible",
+          "occupied": true
+        },
+        {
+          "id": "BRW-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "BRW-FAC-01",
+          "type": "faculty",
+          "occupied": false
+        },
+        {
+          "id": "BRW-FAC-02",
+          "type": "faculty",
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "harvard_square_garage",
+      "name": "Harvard Square Central Garage",
+      "zone": "Harvard Square",
+      "nearest_node_id": "harvard_square",
+      "nearest_building_name": "Harvard Square",
+      "covered": true,
+      "hourly_rate": 5.0,
+      "walking_distances": {
+        "adams_house": 382,
+        "barker_center": 513,
+        "biological_labs": 766,
+        "carpenter_center": 627,
+        "dunster_house": 872,
+        "eliot_house": 612,
+        "grad_school_design": 633,
+        "grad_school_education": 369,
+        "harvard_art_museums": 582,
+        "kennedy_school": 462,
+        "harvard_law_school": 567,
+        "radcliffe_institute": 555,
+        "harvard_square": 50,
+        "johnston_gate": 155,
+        "kirkland_house": 508,
+        "lamont_library": 436,
+        "leverett_house": 622,
+        "lowell_house": 474,
+        "malkin_athletic_center": 356,
+        "mather_house": 1002,
+        "memorial_hall": 513,
+        "old_yard": 260,
+        "peabody_museum": 691,
+        "quincy_house": 555,
+        "seas_engineering": 648,
+        "science_center": 389,
+        "smith_campus_center": 147,
+        "tercentenary_theatre": 391,
+        "university_hall": 332,
+        "weld_boathouse": 704,
+        "widener_library": 343,
+        "winthrop_house": 433
+      },
+      "spots": [
+        {
+          "id": "HSQ-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-03",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-04",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-05",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-06",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-07",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-08",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-09",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-10",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-STD-11",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "HSQ-EV-01",
+          "type": "ev",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-EV-02",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "HSQ-EV-03",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "HSQ-ACC-01",
+          "type": "accessible",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "HSQ-FAC-01",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "HSQ-FAC-02",
+          "type": "faculty",
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "radcliffe_west_lot",
+      "name": "Radcliffe Yard West Lot",
+      "zone": "West Campus & Education",
+      "nearest_node_id": "radcliffe_institute",
+      "nearest_building_name": "Harvard Radcliffe Institute (Radcliffe Yard)",
+      "covered": false,
+      "hourly_rate": 2.5,
+      "walking_distances": {
+        "adams_house": 877,
+        "barker_center": 939,
+        "biological_labs": 1010,
+        "carpenter_center": 949,
+        "dunster_house": 1367,
+        "eliot_house": 1060,
+        "grad_school_design": 917,
+        "grad_school_education": 273,
+        "harvard_art_museums": 867,
+        "kennedy_school": 910,
+        "harvard_law_school": 556,
+        "radcliffe_institute": 40,
+        "harvard_square": 545,
+        "johnston_gate": 440,
+        "kirkland_house": 956,
+        "lamont_library": 858,
+        "leverett_house": 1117,
+        "lowell_house": 969,
+        "malkin_athletic_center": 851,
+        "mather_house": 1497,
+        "memorial_hall": 797,
+        "old_yard": 545,
+        "peabody_museum": 935,
+        "quincy_house": 1050,
+        "seas_engineering": 892,
+        "science_center": 673,
+        "smith_campus_center": 642,
+        "tercentenary_theatre": 676,
+        "university_hall": 617,
+        "weld_boathouse": 1152,
+        "widener_library": 730,
+        "winthrop_house": 928
+      },
+      "spots": [
+        {
+          "id": "RAD-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "RAD-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "RAD-STD-03",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-04",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-05",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-06",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-07",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-08",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-09",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-10",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-STD-11",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "RAD-ACC-01",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "RAD-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "RAD-FAC-01",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "RAD-FAC-02",
+          "type": "faculty",
+          "occupied": false
+        },
+        {
+          "id": "RAD-FAC-03",
+          "type": "faculty",
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "memorial_river_lot",
+      "name": "Memorial Drive River Lot",
+      "zone": "River Houses & Athletics",
+      "nearest_node_id": "lowell_house",
+      "nearest_building_name": "Lowell House",
+      "covered": false,
+      "hourly_rate": 3.0,
+      "walking_distances": {
+        "adams_house": 440,
+        "barker_center": 748,
+        "biological_labs": 1195,
+        "carpenter_center": 862,
+        "dunster_house": 498,
+        "eliot_house": 495,
+        "grad_school_design": 1062,
+        "grad_school_education": 798,
+        "harvard_art_museums": 841,
+        "kennedy_school": 561,
+        "harvard_law_school": 996,
+        "radcliffe_institute": 984,
+        "harvard_square": 479,
+        "johnston_gate": 584,
+        "kirkland_house": 391,
+        "lamont_library": 671,
+        "leverett_house": 248,
+        "lowell_house": 55,
+        "malkin_athletic_center": 233,
+        "mather_house": 628,
+        "memorial_hall": 942,
+        "old_yard": 689,
+        "peabody_museum": 1120,
+        "quincy_house": 181,
+        "seas_engineering": 1077,
+        "science_center": 818,
+        "smith_campus_center": 382,
+        "tercentenary_theatre": 650,
+        "university_hall": 691,
+        "weld_boathouse": 587,
+        "widener_library": 578,
+        "winthrop_house": 310
+      },
+      "spots": [
+        {
+          "id": "MEM-STD-01",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "MEM-STD-02",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "MEM-STD-03",
+          "type": "standard",
+          "occupied": true
+        },
+        {
+          "id": "MEM-STD-04",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-05",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-06",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-07",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-08",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-09",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-10",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-11",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-STD-12",
+          "type": "standard",
+          "occupied": false
+        },
+        {
+          "id": "MEM-EV-01",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "MEM-EV-02",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "MEM-EV-03",
+          "type": "ev",
+          "occupied": false
+        },
+        {
+          "id": "MEM-ACC-01",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "MEM-ACC-02",
+          "type": "accessible",
+          "occupied": false
+        },
+        {
+          "id": "MEM-FAC-01",
+          "type": "faculty",
+          "occupied": true
+        },
+        {
+          "id": "MEM-FAC-02",
+          "type": "faculty",
+          "occupied": false
+        },
+        {
+          "id": "MEM-FAC-03",
+          "type": "faculty",
+          "occupied": false
+        }
+      ]
+    }
+  ]
+}
