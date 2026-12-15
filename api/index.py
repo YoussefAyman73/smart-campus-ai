@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -16,10 +17,18 @@ class handler(SmartCampusRequestHandler):  # noqa: N801
     """Vercel-compatible BaseHTTPRequestHandler delegating to SmartCampusRequestHandler."""
 
     def _normalize_vercel_path(self) -> None:
-        if self.path == "/api/index.py" or self.path == "/api/index":
+        parsed = urlparse(self.path)
+        params = parse_qs(parsed.query, keep_blank_values=True)
+
+        if "__vercel_path" in params:
+            target_path = params.pop("__vercel_path")[0]
+            remaining_query = urlencode(params, doseq=True)
+            self.path = f"{target_path}?{remaining_query}" if remaining_query else target_path
+        elif parsed.path in ("/api/index.py", "/api/index"):
             self.path = "/"
-        elif self.path.startswith("/frontend/"):
-            self.path = self.path[len("/frontend"):]
+        elif parsed.path.startswith("/frontend/"):
+            rest = parsed.path[len("/frontend"):]
+            self.path = f"{rest}?{parsed.query}" if parsed.query else rest
 
     def do_GET(self) -> None:  # noqa: N802
         self._normalize_vercel_path()

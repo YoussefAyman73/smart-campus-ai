@@ -1,14 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "outputDirectory": "frontend",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{data,frontend}/**"
+      "includeFiles": "data/**"
     }
   },
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/api/index.py"
+      "source": "/api/(.*)",
+      "destination": "/api/index.py?__vercel_path=/api/$1"
     }
   ]
 }
